@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>牛羊屠宰检疫 - 学习资料</title>
+<style>
+:root{--red:#8B1A22;--darkred:#6E101A;--gold:#A88234;--ink:#262626;--gray:#666;--light:#faf8f5;--card:#fdf8ee;--line:#d8cdb6;--green:#1b7a3e;--tag-law-bg:#f3e3e3;--tag-law-fg:#7a1f1f;--tag-rule-bg:#f5ece0;--tag-rule-fg:#8a5a1a;--tag-disease-bg:#e3eee5;--tag-disease-fg:#1b5e35;--tag-skill-bg:#e3e8f0;--tag-skill-fg:#1a3a6b;--border:#e0dad2;--brand:#7a1f1f;--ink-900:#1a1612;--ink-700:#3d362e;--ink-500:#6b6359;--surface:#faf8f5;--surface-raised:#fff;--surface-sunken:#f0ede8;--r-sm:4px;--r-md:8px;--r-lg:12px;--shadow:0 1px 3px rgba(26,22,18,.08)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--surface);color:var(--ink-900);line-height:1.75;-webkit-font-smoothing:antialiased;text-wrap:pretty}
+h2,h3{font-family:Georgia,"Songti SC","SimSun",serif;text-wrap:balance;letter-spacing:-0.01em}
+.container{max-width:820px;margin:0 auto;padding:16px}
+.bottom-nav{display:flex;justify-content:space-between;align-items:center;margin:0 0 20px;padding:12px 20px;background:var(--surface-raised);border-radius:var(--r-lg);box-shadow:var(--shadow);border:1px solid var(--border);position:sticky;top:0;z-index:100}
+.section{background:var(--surface-raised);border-radius:var(--r-lg);padding:24px;margin-bottom:16px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.section h2{color:var(--brand);font-size:1.15rem;font-weight:700;padding-bottom:8px;border-bottom:2px solid var(--brand);margin-bottom:14px}
+.section h3{color:var(--brand);font-size:.98rem;font-weight:700;margin:16px 0 8px}
+.section h4{color:var(--ink-900);font-size:.92rem;font-weight:700;margin:12px 0 6px}
+.section p{font-size:.88rem;color:var(--ink-700);margin:6px 0;line-height:1.85}
+.section ul{padding-left:20px;font-size:.88rem;line-height:2;color:var(--ink-700)}
+.section ul b{color:var(--ink-900)}
+.section table{width:100%;border-collapse:collapse;font-size:.83rem;margin:10px 0}
+.section th{background:var(--surface-sunken);padding:8px;border:1px solid var(--border);text-align:left;font-weight:700}
+.section td{padding:8px;border:1px solid var(--border);vertical-align:top}
+.tip{background:var(--tag-rule-bg);padding:12px 16px;margin:10px 0;border-radius:var(--r-md);font-size:.85rem;color:var(--ink-700);line-height:2}
+.tip b{color:var(--tag-rule-fg)}
+.warn{background:var(--tag-law-bg);padding:12px 16px;margin:10px 0;border-radius:var(--r-md);font-size:.85rem;color:var(--ink-700);line-height:2}
+.warn b{color:var(--error,#9b2222)}
+.btn{display:inline-block;padding:10px 24px;border:none;border-radius:var(--r-sm);font-size:.92rem;cursor:pointer;transition:background .15s;font-weight:500;text-decoration:none}
+.btn-outline{background:transparent;border:1px solid var(--brand);color:var(--brand)}
+.btn-outline:hover{background:var(--tag-law-bg)}
+.btn-sm{padding:6px 16px;font-size:.8rem}
+.pdf-link{display:block;padding:14px 16px;border-radius:var(--r-md);text-decoration:none;color:var(--ink-900);margin-bottom:8px}
+.pdf-link:hover{opacity:.85}
+.dl-box{display:flex;flex-direction:column;gap:8px}
+@media(max-width:600px){.container{padding:12px}.section{padding:18px}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="bottom-nav">
+  <button class="btn btn-outline btn-sm" onclick="location.href='/quiz/?v=6'">← 返回首页</button>
+  <span style="font-size:.78rem;color:var(--ink-500)">📚 牛羊屠宰检疫学习手册</span>
+</div>
+
+<!-- 一、PDF下载 -->
+<div class="section">
+<h2>📄 一、官方法规PDF下载（13份）</h2>
+<p>点击文件名即可打开/下载，全部免费。以下均为农业农村部等官方机构公开发布的权威文件，覆盖<b>法律法规、检疫规程、防治规范、疫病名录</b>四大类。</p>
+
+<h3>📕 法律法规类</h3>
+<div class="dl-box">
+  <a class="pdf-link" href="docs/animal-epidemic-prevention-law.pdf" target="_blank" style="background:var(--tag-law-bg)">
+    📕 <b>《中华人民共和国动物防疫法》（2021修订版全文）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">考试法律基础 · 26页 · 335KB</span>
+  </a>
+  <a class="pdf-link" href="docs/disease-classification-list.pdf" target="_blank" style="background:var(--tag-law-bg)">
+    📕 <b>《一、二、三类动物疫病病种名录》（农业农村部公告第573号）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">疫病分类必背 · 5页 · 182KB</span>
+  </a>
+</div>
+
+<h3 style="margin-top:18px">📗 检疫规程类</h3>
+<div class="dl-box">
+  <a class="pdf-link" href="docs/quarantine-procedures-22.pdf" target="_blank" style="background:var(--tag-rule-bg)">
+    📗 <b>22个动物检疫规程全集（农牧发〔2023〕16号）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">含牛羊屠宰检疫规程 · 2.0MB</span>
+  </a>
+  <a class="pdf-link" href="docs/cattle-quarantine-guide.pdf" target="_blank" style="background:var(--tag-rule-bg)">
+    📗 <b>牛屠宰检疫规程（图解版）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">含病变图解 · 3.0MB</span>
+  </a>
+  <a class="pdf-link" href="docs/sheep-quarantine-procedure.pdf" target="_blank" style="background:var(--tag-rule-bg)">
+    📗 <b>羊屠宰检疫规程（全文）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">完整操作程序 · 5页 · 306KB</span>
+  </a>
+  <a class="pdf-link" href="docs/ruminant-origin-quarantine.pdf" target="_blank" style="background:var(--tag-rule-bg)">
+    📗 <b>反刍动物产地检疫规程（牛羊骆驼鹿）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">产地检疫依据 · 11页 · 617KB</span>
+  </a>
+  <a class="pdf-link" href="docs/cross-province-quarantine.pdf" target="_blank" style="background:var(--tag-rule-bg)">
+    📗 <b>跨省调运乳用种用动物产地检疫规程</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">跨省调运审批依据 · 3页 · 325KB</span>
+  </a>
+</div>
+
+<h3 style="margin-top:18px">📘 疫病防治技术规范类</h3>
+<div class="dl-box">
+  <a class="pdf-link" href="docs/fmd-technical-spec.pdf" target="_blank" style="background:var(--tag-disease-bg)">
+    📘 <b>口蹄疫防治技术规范（农医发〔2007〕12号）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">一类疫病处置规范 · 4页 · 1.2MB</span>
+  </a>
+  <a class="pdf-link" href="docs/brucellosis-technical-spec.pdf" target="_blank" style="background:var(--tag-disease-bg)">
+    📘 <b>布鲁氏菌病防治技术规范</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">人畜共患病防治 · 4页 · 1.2MB</span>
+  </a>
+  <a class="pdf-link" href="docs/anthrax-technical-spec.pdf" target="_blank" style="background:var(--tag-disease-bg)">
+    📘 <b>炭疽防治技术规范（农医发〔2007〕12号）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">严禁剖检等处置要点 · 6页 · 884KB</span>
+  </a>
+  <a class="pdf-link" href="docs/harmless-treatment-spec.pdf" target="_blank" style="background:var(--tag-disease-bg)">
+    📘 <b>病死及病害动物无害化处理技术规范</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">焚烧/化制/深埋/高温等方法 · 高频考点 · 7页 · 400KB</span>
+  </a>
+</div>
+
+<div class="tip" style="margin-top:14px">
+<b>📌 资料来源：</b>以上PDF来自农业农村部官网、福建省农业农村厅、中国兽药信息网、联合国粮农组织法律数据库（FAOLEX）等权威渠道，均为现行有效版本。
+</div>
+</div>
+
+<!-- 二、法律法规重点 -->
+<div class="section">
+<h2>⚖️ 二、《动物防疫法》重点条文解析</h2>
+
+<h3>1. 基本方针（第五条）</h3>
+<p>国家对动物疫病实行<b>预防为主</b>，预防与控制、净化、消灭相结合的方针。这是所有检疫工作的根本遵循。</p>
+
+<h3>2. 疫病分类（第四条）</h3>
+<p>根据对养殖业和公共卫生的危害程度，分为<b>一类、二类、三类</b>：</p>
+<table>
+<tr><th>类别</th><th>处置要求</th><th>牛羊相关疫病</th></tr>
+<tr><td><b>一类</b></td><td>立即报告、封锁、扑杀</td><td>口蹄疫、小反刍兽疫</td></tr>
+<tr><td><b>二类</b></td><td>按规定处置，必要时采取控制措施</td><td>牛结核病、布鲁氏菌病、炭疽、羊痘、蓝舌病</td></tr>
+<tr><td><b>三类</b></td><td>预防和控制</td><td>常见寄生虫病等</td></tr>
+</table>
+
+<h3>3. 检疫申报义务（第四十九条）</h3>
+<p>屠宰、出售或运输动物及动物产品前，<b>货主</b>应当按照规定向所在地<b>动物卫生监督机构申报检疫</b>。未经检疫或检疫不合格的，不得屠宰、经营、运输。</p>
+
+<h3>4. 检疫证明管理（第五十一条）</h3>
+<ul>
+<li>检疫合格的，由<b>官方兽医</b>出具《动物检疫合格证明》</li>
+<li>检疫不合格的，<b>不得出具</b>检疫证明</li>
+<li>检疫证明是动物及产品经检疫合格的<b>唯一法律凭证</b></li>
+<li>官方兽医实施检疫<b>不得收取费用</b>（第五十二条）</li>
+<li>检疫证明<b>不得转让、伪造、变造</b></li>
+</ul>
+
+<h3>5. 无害化处理（第五十七条）</h3>
+<p>病死动物、病害动物产品的无害化处理属于<b>法定义务</b>。从事饲养、屠宰、经营、运输的单位和个人均须按规定执行，不得随意丢弃、处置。</p>
+
+<h3>6. 法律责任（第十章）</h3>
+<p>违反检疫规定的行为将面临行政处罚，构成犯罪的依法追究刑事责任。常见违法行为及后果：</p>
+<table>
+<tr><th>违法行为</th><th>法律后果</th></tr>
+<tr><td>未按规定申报检疫</td><td>责令改正、罚款</td></tr>
+<tr><td>屠宰/经营/运输未经检疫动物</td><td>罚款、没收违法所得</td></tr>
+<tr><td>转让/伪造/变造检疫证明</td><td>罚款，构成犯罪追究刑事责任</td></tr>
+<tr><td>不按规定无害化处理</td><td>罚款、责令处理</td></tr>
+<tr><td>官方兽医违规出证</td><td>行政处分，构成犯罪追究刑事责任</td></tr>
+</table>
+</div>
+
+<!-- 三、牛屠宰检疫 -->
+<div class="section">
+<h2>🐄 三、牛屠宰检疫全流程详解</h2>
+
+<h3>检疫对象（5种）</h3>
+<table>
+<tr><th>疫病</th><th>类别</th><th>病原类型</th></tr>
+<tr><td>口蹄疫</td><td>一类</td><td>病毒</td></tr>
+<tr><td>牛结核病</td><td>二类</td><td>细菌（牛分枝杆菌）</td></tr>
+<tr><td>布鲁氏菌病</td><td>二类</td><td>细菌（布鲁氏菌）</td></tr>
+<tr><td>炭疽</td><td>二类</td><td>细菌（炭疽芽孢杆菌）</td></tr>
+<tr><td>牛传染性胸膜肺炎</td><td>二类</td><td>支原体（丝状支原体）</td></tr>
+</table>
+
+<h3>第一步：监督查验（进场第一关）</h3>
+<ul>
+<li><b>查验《动物检疫合格证明》</b>：确认证明有效，货主、动物种类、数量与实际相符</li>
+<li><b>查验畜禽标识</b>：检查耳标是否齐全、编码是否可溯源</li>
+<li><b>了解运输途中情况</b>：询问有无异常死亡、发病等</li>
+<li><b>检查运输工具消毒情况</b>：车辆是否经过清洗消毒</li>
+<li>无证、无标识的<b>不准屠宰</b></li>
+</ul>
+
+<h3>第二步：检疫申报</h3>
+<p>由货主或屠宰企业在<b>屠宰前6小时</b>向官方兽医申报检疫。官方兽医受理后安排宰前检查。</p>
+
+<h3>第三步：宰前检查</h3>
+<p>分为<b>入场检查</b>和<b>送宰前检查</b>两个阶段：</p>
+<table>
+<tr><th>检查方式</th><th>观察内容</th></tr>
+<tr><td><b>群体检查（先）</b></td><td>精神状态、呼吸频率、运动姿势、采食饮水、排粪排尿</td></tr>
+<tr><td><b>个体检查（后）</b></td><td>对群体检查中发现异常的个体逐一检查：体温、可视黏膜、体表淋巴结、呼吸音等</td></tr>
+</table>
+<p>宰前检查合格后准予屠宰。发现疑似染疫的，隔离观察或按规定处理。</p>
+
+<h3>第四步：同步检疫（核心环节）</h3>
+<p>同步检疫是指<b>与屠宰操作相对应</b>，对同一头牛的<b>头、蹄、内脏、胴体</b>等统一编号进行检疫。</p>
+
+<h4>（一）头蹄部检查</h4>
+<ul>
+<li><b>头部视检：</b>检查鼻唇镜、齿龈、舌面有无<b>水疱、溃疡、烂斑</b>（排查口蹄疫）</li>
+<li><b>剖检淋巴结：</b>剖检一侧<b>颌下淋巴结</b>和<b>咽后外侧淋巴结</b>，观察有无充血、出血、肿大、坏死</li>
+<li><b>舌肌检查：</b>纵剖舌肌检查有无囊尾蚴</li>
+<li><b>蹄部检查：</b>检查蹄冠、蹄叉皮肤有无<b>水疱、溃疡</b></li>
+</ul>
+
+<h4>（二）内脏检查（逐器官对照）</h4>
+<table>
+<tr><th>器官</th><th>视检</th><th>触检</th><th>剖检</th><th>重点排查</th></tr>
+<tr><td><b>心脏</b></td><td>心包、心外膜</td><td>-</td><td>剖开心室，查心内膜、心肌</td><td>虎斑心（口蹄疫）、出血、变性</td></tr>
+<tr><td><b>肺脏</b></td><td>色泽、大小</td><td>有无硬结、实变</td><td>支气管淋巴结、纵隔淋巴结</td><td>结核结节、肝变（牛肺疫）</td></tr>
+<tr><td><b>肝脏</b></td><td>色泽、大小、形状</td><td>弹性、有无结节</td><td>肝门淋巴结；切开胆管查<b>肝片吸虫</b></td><td>干酪样结节（结核）、寄生虫</td></tr>
+<tr><td><b>脾脏</b></td><td>色泽、大小、形状</td><td>质地（注意有无软化）</td><td>-</td><td><b>极度肿大、煤焦油样（炭疽！）</b></td></tr>
+<tr><td><b>胃肠</b></td><td>浆膜面</td><td>-</td><td><b>肠系膜淋巴结</b></td><td>充血、出血、溃疡（布病等）</td></tr>
+<tr><td><b>肾脏</b></td><td>剥离肾包膜后视检表面</td><td>-</td><td>纵剖查皮质、髓质</td><td>出血点、肿大、坏死</td></tr>
+</table>
+
+<h4>（三）胴体检查</h4>
+<ul>
+<li><b>整体视检：</b>胴体表面色泽、弹性、清洁度，有无出血点、淤血、脓肿</li>
+<li><b>淋巴结剖检（重点）：</b>沿长轴纵向切开，观察切面有无充血、出血、水肿、坏死、化脓</li>
+</ul>
+<table>
+<tr><th>必检淋巴结</th><th>位置</th></tr>
+<tr><td>颈浅淋巴结（肩前）</td><td>肩胛前缘</td></tr>
+<tr><td>股前淋巴结（髂下）</td><td>膝褶内侧，股阔筋膜张肌前缘</td></tr>
+<tr><td>腹股沟浅淋巴结</td><td>腹底壁皮下，后肢内侧</td></tr>
+<tr><td>腘淋巴结</td><td>股二头肌与半腱肌之间</td></tr>
+<tr><td>髂内淋巴结</td><td>腹腔内，沿髂内动脉分布</td></tr>
+</table>
+<li><b>肌肉检查：</b>剖检咬肌、膈肌、舌肌查囊尾蚴；查腰肌、股部肌肉有无住肉孢子虫</li>
+
+<h4>（四）复验</h4>
+<p>对胴体及内脏进行全面复查，综合判断检疫结果。</p>
+
+<h3>第五步：检疫结果处理</h3>
+<table>
+<tr><th>结果</th><th>处理方式</th></tr>
+<tr><td>检疫合格</td><td>出具《动物检疫合格证明》，加盖<b>检疫验讫印章</b></td></tr>
+<tr><td>局部病变</td><td>修割病变部分后其余可利用</td></tr>
+<tr><td>全身性病变</td><td>整胴体及内脏无害化处理</td></tr>
+<tr><td>布鲁氏菌病阳性</td><td>胴体及内脏经<b>高温处理后</b>利用</td></tr>
+<tr><td>发现一类疫病</td><td><b>立即停宰</b>、封锁、上报、扑杀</td></tr>
+<tr><td>炭疽疑似</td><td><b>严禁剖检！</b>停宰封锁、采样镜检</td></tr>
+</table>
+
+<h3>第六步：检疫记录</h3>
+<p>如实填写检疫记录表，记录来源、数量、检疫结果、处理方式等。保存期限<b>24个月以上</b>。</p>
+</div>
+
+<!-- 四、羊屠宰检疫 -->
+<div class="section">
+<h2>🐑 四、羊屠宰检疫全流程详解</h2>
+
+<h3>检疫对象（9种）</h3>
+<table>
+<tr><th>疫病</th><th>类别</th><th>病原</th><th>人畜共患</th></tr>
+<tr><td>口蹄疫</td><td>一类</td><td>病毒</td><td>-</td></tr>
+<tr><td>小反刍兽疫</td><td>一类</td><td>病毒（PPRV）</td><td>-</td></tr>
+<tr><td>绵羊痘和山羊痘</td><td>二类</td><td>痘病毒</td><td>-</td></tr>
+<tr><td>炭疽</td><td>二类</td><td>炭疽芽孢杆菌</td><td><b>是</b></td></tr>
+<tr><td>布鲁氏菌病</td><td>二类</td><td>布鲁氏菌</td><td><b>是</b></td></tr>
+<tr><td>蓝舌病</td><td>二类</td><td>病毒</td><td>-</td></tr>
+<tr><td>山羊传染性胸膜肺炎</td><td>二类</td><td>支原体</td><td>-</td></tr>
+<tr><td>棘球蚴病（包虫病）</td><td>二类</td><td>棘球绦虫幼虫</td><td><b>是</b></td></tr>
+<tr><td>片形吸虫病</td><td>二类</td><td>肝片吸虫</td><td>-</td></tr>
+</table>
+
+<h3>宰前检查要点</h3>
+<ul>
+<li>屠宰前<b>2小时内</b>实施临床检查</li>
+<li>检查后超过<b>4小时</b>未屠宰的，送宰前须<b>再次检查</b></li>
+<li><b>静态检查：</b>安静状态下观察精神、姿势、呼吸</li>
+<li><b>动态检查：</b>运动状态下观察步态、行为是否异常</li>
+<li><b>体表检查：</b>有无皮肤病、痘疹、肿胀、外伤</li>
+</ul>
+
+<h3>同步检疫要点</h3>
+<table>
+<tr><th>检查部位</th><th>检查内容</th><th>重点排查疫病</th></tr>
+<tr><td>头蹄部</td><td>口腔、蹄冠水疱烂斑</td><td>口蹄疫、羊痘</td></tr>
+<tr><td>心脏</td><td>虎斑心、心包积液</td><td>口蹄疫</td></tr>
+<tr><td>肺脏</td><td>结节、实变、肝变区</td><td>山羊传染性胸膜肺炎、羊痘</td></tr>
+<tr><td>肝脏</td><td><b>囊性包虫囊</b>、坏死灶、胆管虫体</td><td>棘球蚴病、片形吸虫病</td></tr>
+<tr><td>脾脏</td><td><b>显著肿大、黑色、软化</b></td><td>炭疽</td></tr>
+<tr><td>肾脏</td><td>出血点、肿大</td><td>羊痘、出血性败血症</td></tr>
+<tr><td>胃肠</td><td>黏膜充血、出血、溃疡</td><td>布鲁氏菌病</td></tr>
+<tr><td>胴体</td><td>皮肤<b>痘疹</b>、肌肉结节、淋巴结肿大</td><td>羊痘、炭疽、布病</td></tr>
+</table>
+</div>
+
+<!-- 五、疫病详解 -->
+<div class="section">
+<h2>🔬 五、牛羊重点疫病病变详解</h2>
+
+<h3>1. 口蹄疫（一类）</h3>
+<ul>
+<li><b>病原：</b>口蹄疫病毒（FMDV），有<b>7个血清型</b>，交叉免疫弱</li>
+<li><b>易感动物：</b>牛、羊等偶蹄动物</li>
+<li><b>特征病变：</b></li>
+<li>口腔、舌面、齿龈：<b>水疱→破裂→烂斑</b></li>
+<li>蹄冠、蹄叉：<b>水疱</b>，跛行</li>
+<li>心肌（虎斑心）：灰黄色条纹与正常心肌交替，形如<b>虎皮斑纹</b></li>
+<li><b>处置：</b>一类疫病，立即停宰、封锁、上报、扑杀</li>
+</ul>
+
+<h3>2. 炭疽（二类）⚠️最高危</h3>
+<ul>
+<li><b>病原：</b>炭疽芽孢杆菌，可形成<b>芽孢</b>（土壤中存活数十年）</li>
+<li><b>血液涂片：</b>竹节状排列的<b>粗大杆菌</b>，有荚膜</li>
+<li><b>特征病变：</b></li>
+<li>脾脏：<b>极度肿大、软化呈煤焦油样</b>（黑色）</li>
+<li>血液：<b>凝固不良</b>，呈暗红色煤焦油样</li>
+<li>皮下：胶样浸润（水肿）</li>
+<li>天然孔（口、鼻、肛门）：流出<b>不凝固的暗红色血液</b></li>
+<li><b>致死性人畜共患病</b>，检疫人员须全面防护</li>
+</ul>
+<div class="warn"><b>⚠️ 应急处置（必考！）：</b>疑似炭疽<b>严禁剖检</b>（剖检致芽孢扩散污染环境）！立即<b>停止屠宰</b>、<b>封锁现场</b>、采耳血或脾脏涂片<b>镜检确诊</b>。确诊后整批销毁，场地彻底消毒。</div>
+
+<h3>3. 牛结核病（二类）</h3>
+<ul>
+<li><b>病原：</b>牛分枝杆菌（抗酸染色阳性）</li>
+<li><b>典型病变：</b></li>
+<li>肺脏、肺门淋巴结：<b>干酪样坏死结节</b>（切面呈黄色干酪样）</li>
+<li>结节可发生<b>钙化</b>（切开有砂砾感）</li>
+<li>胸膜：<b>珍珠样结节</b>（"珍珠病"），形如串珠</li>
+<li><b>人畜共患：</b>通过未消毒的病牛乳感染人类</li>
+<li><b>筛查：</b>结核菌素试验（皮试）</li>
+</ul>
+
+<h3>4. 布鲁氏菌病（二类）</h3>
+<ul>
+<li><b>病原：</b>布鲁氏菌（革兰氏阴性小球杆菌）</li>
+<li><b>母畜病变：</b><b>子宫内膜炎</b>（常致流产）、<b>乳房炎</b></li>
+<li><b>公畜病变：</b><b>睾丸炎、附睾炎</b>（睾丸肿大）</li>
+<li>关节：关节炎</li>
+<li><b>人畜共患：</b>人感染表现为<b>"波浪热"</b>（反复发热、多汗、关节痛），通过<b>接触感染</b>（伤口、黏膜）</li>
+</ul>
+<div class="warn"><b>处置：</b>阳性胴体及内脏须经<b>高温处理后</b>方可利用。检疫人员须做好<b>个人防护</b>（手套、防护服），防止伤口和黏膜接触病菌。</div>
+
+<h3>5. 小反刍兽疫（一类）</h3>
+<ul>
+<li><b>病原：</b>小反刍兽疫病毒（PPRV），副黏病毒科</li>
+<li><b>易感动物：</b><b>只感染山羊和绵羊</b>（不感染牛）</li>
+<li><b>特征病变：</b>口腔黏膜出现<b>糜烂和伪膜</b>（灰黄色伪膜覆盖糜烂面）</li>
+<li><b>致死率：</b>易感羊群中可达<b>90%以上</b></li>
+</ul>
+
+<h3>6. 绵羊痘和山羊痘（二类）</h3>
+<ul>
+<li><b>病原：</b>痘病毒</li>
+<li><b>特征病变（四阶段）：</b>皮肤出现<b>丘疹→水疱→脓疱→结痂</b></li>
+<li>内脏：肺部可见<b>结节</b>，肾脏<b>出血点</b></li>
+<li>皮肤痘疹多见于无毛或少毛部位（腹部、股内侧、乳房等）</li>
+</ul>
+
+<h3>7. 蓝舌病（二类）</h3>
+<ul>
+<li><b>命名由来：</b>患病动物<b>舌头发绀呈蓝色</b></li>
+<li><b>传播媒介：</b>主要通过<b>库蠓</b>（吸血昆虫）传播</li>
+<li><b>临床表现：</b>舌发绀、口腔溃烂、流涎、跛行</li>
+<li><b>不感染人</b></li>
+</ul>
+
+<h3>8. 棘球蚴病 / 包虫病（二类）</h3>
+<ul>
+<li><b>病原：</b>棘球绦虫的幼虫（棘球蚴）</li>
+<li><b>好发器官：</b><b>肝脏和肺脏</b></li>
+<li><b>病变特征：</b>脏器表面出现<b>囊性包虫囊</b>（大小不等，内含囊液和原头蚴）</li>
+<li><b>检查方法：</b><b>触摸</b>肝肺表面有无囊性突起；剖开观察囊内结构</li>
+<li><b>生活史：</b>终末宿主是<b>犬</b>（成虫寄生于犬小肠），中间宿主是<b>牛羊</b>（幼虫寄生于内脏）</li>
+<li><b>人畜共患：</b>人误食虫卵可感染，包虫可寄生于人体肝肺脑</li>
+</ul>
+
+<h3>9. 片形吸虫病 / 肝片吸虫病（二类）</h3>
+<ul>
+<li><b>成虫寄生部位：</b><b>肝脏胆管</b></li>
+<li><b>形态特征：</b><b>叶片状</b>虫体（体长20-30mm，宽5-13mm）</li>
+<li><b>肝脏损害：</b>胆管壁<b>增厚、硬化</b>，肝脏表面<b>凹凸不平</b>有瘢痕；慢性感染致<b>肝硬化</b></li>
+<li><b>检查方法：</b>切开胆管可见<b>叶片状虫体</b></li>
+</ul>
+
+<h3>10. 牛传染性胸膜肺炎 / 牛肺疫</h3>
+<ul>
+<li><b>病原：</b>丝状支原体</li>
+<li><b>肺部特征：</b>不同肝变期（红色→灰黄色）交替，切面呈<b>"大理石样"</b>花纹</li>
+<li>纤维素性胸膜肺炎：<b>肺与胸膜粘连</b>，胸腔积液</li>
+</ul>
+
+<h3>11. 山羊传染性胸膜肺炎</h3>
+<ul>
+<li><b>病原：</b><b>支原体</b>（注意：不是病毒！）</li>
+<li><b>肺部特征：</b>肺脏<b>肝变</b>（质地变硬似肝脏）、纤维素性胸膜肺炎</li>
+</ul>
+</div>
+
+<!-- 六、病变识别速查表 -->
+<div class="section">
+<h2>🔍 六、病变识别速查表</h2>
+<table>
+<tr><th>病变特征</th><th>提示疫病</th><th>处置要点</th></tr>
+<tr><td>口腔/蹄部水疱、烂斑</td><td>口蹄疫</td><td>一类，停宰扑杀</td></tr>
+<tr><td>心肌灰白条纹（虎斑心）</td><td>口蹄疫</td><td>一类</td></tr>
+<tr><td>脾极度肿大、煤焦油样</td><td>炭疽</td><td><b>严禁剖检</b>！停宰封锁</td></tr>
+<tr><td>血液凝固不良、暗红</td><td>炭疽</td><td>采样镜检确诊</td></tr>
+<tr><td>肺/淋巴结干酪样坏死结节</td><td>牛结核病</td><td>人畜共患</td></tr>
+<tr><td>胸膜珍珠样结节</td><td>牛结核病</td><td>-</td></tr>
+<tr><td>母畜子宫内膜炎/流产</td><td>布鲁氏菌病</td><td>高温处理后利用</td></tr>
+<tr><td>公畜睾丸炎</td><td>布鲁氏菌病</td><td>人员防护</td></tr>
+<tr><td>口腔糜烂和伪膜（羊）</td><td>小反刍兽疫</td><td>一类，停宰扑杀</td></tr>
+<tr><td>皮肤丘疹水疱脓疱结痂（羊）</td><td>绵羊痘/山羊痘</td><td>-</td></tr>
+<tr><td>舌发绀蓝色（羊）</td><td>蓝舌病</td><td>库蠓传播</td></tr>
+<tr><td>肝/肺囊性包虫囊</td><td>棘球蚴病</td><td>器官无害化处理</td></tr>
+<tr><td>胆管内叶片状虫体</td><td>片形吸虫病</td><td>修割处理后利用</td></tr>
+<tr><td>肺大理石样肝变</td><td>牛肺疫/山羊胸膜肺炎</td><td>-</td></tr>
+</table>
+</div>
+
+<!-- 七、无害化处理 -->
+<div class="section">
+<h2>♻️ 七、无害化处理技术规范</h2>
+<p>检疫不合格的动物及产品，必须按照《病死及病害动物无害化处理技术规范》执行。</p>
+
+<h3>主要处理方法</h3>
+<table>
+<tr><th>方法</th><th>原理</th><th>适用场景</th><th>技术要求</th></tr>
+<tr><td><b>焚烧法</b></td><td>高温焚烧，彻底消灭病原</td><td>烈性传染病（炭疽等）、芽孢污染</td><td>焚烧温度≥850℃，彻底焚毁</td></tr>
+<tr><td><b>化制法</b></td><td>高温高压处理，杀灭病原并回收油脂/骨粉</td><td>一般病害产品</td><td>干化制/湿化制，高温高压</td></tr>
+<tr><td><b>深埋法</b></td><td>地下深埋加消毒覆土</td><td>不具备焚烧/化制条件时</td><td>坑深≥2m，覆土≥1.5m，生石灰消毒</td></tr>
+</table>
+
+<h3>操作要求</h3>
+<ul>
+<li>无害化处理须在<b>官方兽医监督</b>下执行</li>
+<li>处理过程做好<b>人员防护</b>（防护服、手套、口罩）</li>
+<li>运输病害产品的车辆须<b>密闭、防渗漏</b>，使用后彻底消毒</li>
+<li>处理场地须彻底消毒，防止病原扩散</li>
+<li>所有处理过程<b>如实记录</b>，保存24个月以上</li>
+</ul>
+</div>
+
+<!-- 八、个人防护 -->
+<div class="section">
+<h2>🦺 八、检疫人员个人防护要点</h2>
+<table>
+<tr><th>防护场景</th><th>防护要求</th></tr>
+<tr><td><b>常规检疫</b></td><td>工作服、防水围裙、橡胶手套、防护靴</td></tr>
+<tr><td><b>处理人畜共患病（布病、炭疽）</b></td><td>全面防护：防护服+N95口罩+护目镜+双层手套+防护靴</td></tr>
+<tr><td><b>疑似炭疽处置</b></td><td><b>最高级别防护</b>！禁止皮肤直接接触，防止吸入</td></tr>
+<tr><td><b>采样送检</b></td><td>密封采样容器，防止泄漏</td></tr>
+</table>
+<div class="warn"><b>严禁行为：</b>不得裸手接触病变组织；不得在无防护下处理疑似炭疽/布病病畜；不得将防护用品带出工作区域。</div>
+</div>
+
+<!-- 九、速记口诀 -->
+<div class="section">
+<h2>🧠 九、高频考点速记</h2>
+
+<div class="tip" style="font-size:.88rem;line-height:2.4">
+<b>牛检疫5对象：</b>口蹄疫、牛结核、布病、炭疽、胸膜肺炎<br>
+<b>羊检疫9对象：</b>口蹄疫、小反刍兽疫、羊痘、炭疽、布病、蓝舌病、胸膜肺炎、棘球蚴、片形吸虫<br><br>
+<b>一类疫病：</b>口蹄疫、小反刍兽疫（立即停宰扑杀）<br>
+<b>人畜共患病：</b>炭疽、布病、牛结核、包虫（做好防护）<br><br>
+<hr style="border:none;border-top:1px solid var(--border);margin:8px 0">
+<b>口蹄疫</b>→水疱烂斑+虎斑心<br>
+<b>炭疽</b>→巨脾+煤焦油血+<b>严禁剖检</b><br>
+<b>结核</b>→干酪样钙化结节+珍珠样胸膜<br>
+<b>布病</b>→母畜流产+公畜睾丸炎+波浪热+<b>高温处理</b><br>
+<b>包虫</b>→肝肺囊性包虫囊+犬是终末宿主<br>
+<b>蓝舌病</b>→舌发绀蓝色+库蠓传播<br>
+<b>小反刍</b>→口腔伪膜+致死率90%+只感染羊<br>
+<b>羊痘</b>→丘疹水疱脓疱结痂<br>
+<b>片形吸虫</b>→胆管寄生+肝硬化<br>
+<hr style="border:none;border-top:1px solid var(--border);margin:8px 0">
+<b>关键数字：</b><br>
+检疫记录保存 <b>24个月</b> · 屠宰前 <b>6小时</b> 申报 · 宰前检查 <b>2小时</b>内 · 超 <b>4小时</b> 须重检<br>
+深埋坑深 <b>≥2米</b> · 覆土 <b>≥1.5米</b> · 焚烧温度 <b>≥850℃</b>
+</div>
+</div>
+
+<!-- 十、视频课程资源 -->
+<div class="section">
+<h2>🎬 十、B站视频课程（免费）</h2>
+<p>以下为B站（哔哩哔哩）上优质的动物检疫/兽医相关视频课程，<b>全部免费观看</b>，点击标题直接跳转。建议配合本站题库同步学习。</p>
+
+<h3>系统课程（强烈推荐）</h3>
+<div class="dl-box">
+  <a class="pdf-link" href="https://search.bilibili.com/all?keyword=动物防疫与检疫技术" target="_blank" rel="noopener" style="background:var(--tag-skill-bg)">
+    🎓 <b>动物防疫与检疫技术（全134讲·国家级精品课）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">UP主：爱学习的小刚子 · 系统大学课程，涵盖检疫全流程</span>
+  </a>
+  <a class="pdf-link" href="https://www.bilibili.com/video/BV1Yx4y1q7HQ/" target="_blank" rel="noopener" style="background:var(--tag-skill-bg)">
+    🎓 <b>动物防疫与检疫技术（2024春季学期）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">UP主：悠然爱读书yyu · 含监督人员卫生等内容</span>
+  </a>
+  <a class="pdf-link" href="https://www.bilibili.com/video/BV17p4y1p7s4/" target="_blank" rel="noopener" style="background:var(--tag-skill-bg)">
+    🎓 <b>动物检疫（实操系列）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">含屠宰场操作、养殖场操作、动物免疫等实操演示</span>
+  </a>
+</div>
+
+<h3 style="margin-top:18px">法规解读</h3>
+<div class="dl-box">
+  <a class="pdf-link" href="https://www.bilibili.com/video/BV1Q8aPzcEDa/" target="_blank" rel="noopener" style="background:var(--tag-law-bg)">
+    ⚖️ <b>《动物检疫管理办法》最新修订版解读</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">农业农村部新规 · 涉及犬猫运输检疫等最新规定</span>
+  </a>
+  <a class="pdf-link" href="https://search.bilibili.com/all?keyword=动物防疫法解读" target="_blank" rel="noopener" style="background:var(--tag-law-bg)">
+    ⚖️ <b>《动物防疫法》检疫制度解读</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">含元牧教育等机构出品 · 检疫制度要点</span>
+  </a>
+</div>
+
+<h3 style="margin-top:18px">疫病知识拓展</h3>
+<div class="dl-box">
+  <a class="pdf-link" href="https://www.bilibili.com/video/BV1Fux7zhEAs/" target="_blank" rel="noopener" style="background:var(--tag-disease-bg)">
+    🦠 <b>兽医传染病学（河南农业大学·2026系列课程）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">高校系统课程 · 传染病学理论全面讲解</span>
+  </a>
+  <a class="pdf-link" href="https://www.bilibili.com/video/BV1YXuMzHEBq/" target="_blank" rel="noopener" style="background:var(--tag-disease-bg)">
+    🦠 <b>执业兽医·牛羊传染病真题分析（兽易通）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">聚焦牛羊传染病考点 · 真题讲解 · 高度对口检疫考试</span>
+  </a>
+  <a class="pdf-link" href="https://search.bilibili.com/all?keyword=口蹄疫" target="_blank" rel="noopener" style="background:var(--tag-disease-bg)">
+    🦠 <b>口蹄疫专题（症状/病变/防控）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">WOAH列为A类传染病之首 · 口蹄疫病毒科普合集</span>
+  </a>
+  <a class="pdf-link" href="https://search.bilibili.com/all?keyword=布鲁氏菌病" target="_blank" rel="noopener" style="background:var(--tag-disease-bg)">
+    🦠 <b>布鲁氏菌病专题（人畜共患病重点）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">检疫人员必须掌握的职业防护知识</span>
+  </a>
+  <a class="pdf-link" href="https://search.bilibili.com/all?keyword=兽医传染病学知识讲解" target="_blank" rel="noopener" style="background:var(--tag-disease-bg)">
+    🦠 <b>兽医传染病学｜知识讲解系列</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">UP主：踩石者飞飞 · 传染病学系统知识梳理</span>
+  </a>
+</div>
+
+<div class="tip" style="margin-top:14px">
+<b>💡 观看建议：</b>先看「国家级精品课」建立知识体系 → 再看「法规解读」掌握法条要点 → 最后看「疫病专题」深化病变理解。视频配合刷题效果最佳。
+</div>
+</div>
+
+<!-- 十一、外部题库与学习平台 -->
+<div class="section">
+<h2>🌐 十一、外部题库与学习平台</h2>
+<p>除本站500题题库外，以下外部资源可作为<b>补充练习</b>，多刷多练提升通过率。</p>
+
+<h3>免费题库/资料</h3>
+<div class="dl-box">
+  <a class="pdf-link" href="https://github.com/QSCTech/zju-icicles" target="_blank" rel="noopener" style="background:var(--tag-skill-bg)">
+    💻 <b>浙江大学课程攻略（GitHub开源）· 兽医病理学题库</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">含兽医病理学题库及参考答案PDF · 历年试卷 · 复习资料</span>
+  </a>
+  <a class="pdf-link" href="https://www.bomeeting.net/upload/downloadfile/201904/2019410670342.pdf" target="_blank" rel="noopener" style="background:var(--tag-skill-bg)">
+    💻 <b>执业兽医资格证考试历年真题（2009-2011，含答案）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">82页完整试卷 · 含牛羊检疫相关真题 · 参考答案正确率98%+</span>
+  </a>
+  <a class="pdf-link" href="https://sdskills.sdei.edu.cn/DataFile/Upload/file/20231219/20231219083744_6030.pdf" target="_blank" rel="noopener" style="background:var(--tag-skill-bg)">
+    💻 <b>动物疫病检疫检验赛项理论试题（山东高职组）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">含单选/多选/判断/简答 · 涵盖布氏杆菌、炭疽等疫病考点</span>
+  </a>
+  <a class="pdf-link" href="http://www.cqjy.com/Upload/main/ContentManage/Article/File/2023/12/20/202312201445071220.pdf" target="_blank" rel="noopener" style="background:var(--tag-skill-bg)">
+    💻 <b>动物疫病检疫检验赛项理论试题（重庆·全国样题）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">34页 · 含填空/单选/多选/判断/简答/综合分析全套题型</span>
+  </a>
+  <a class="pdf-link" href="https://www.dxumu.com/7320.html" target="_blank" rel="noopener" style="background:var(--tag-skill-bg)">
+    💻 <b>执业兽医资格考试预防科目练习试题100题</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">大畜牧网 · 含布病检疫方法、病原学等B1型题</span>
+  </a>
+  <a class="pdf-link" href="https://zhuanlan.zhihu.com/p/127262080" target="_blank" rel="noopener" style="background:var(--tag-skill-bg)">
+    💻 <b>动物防疫监督员题目精选（知乎专栏）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">官方兽医实施检疫操作规范相关题目</span>
+  </a>
+</div>
+
+<h3 style="margin-top:18px">寄生虫学与疫病专题资料</h3>
+<div class="dl-box">
+  <a class="pdf-link" href="https://www.dxumu.com/28088.html" target="_blank" rel="noopener" style="background:var(--tag-disease-bg)">
+    🦠 <b>脑多头蚴病（回旋症）考点详解</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">大畜牧网 · 典型症状"转圈运动" · 终末宿主犬等高频考点</span>
+  </a>
+  <a class="pdf-link" href="https://www.chinacdc.cn/jkyj/jscb/bcb_jscb/202410/t20241025_302007.html" target="_blank" rel="noopener" style="background:var(--tag-disease-bg)">
+    🦠 <b>棘球蚴病（包虫病）科普（中国疾控中心）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">权威科普 · 人畜共患寄生虫病 · 肝肺寄生特点</span>
+  </a>
+  <a class="pdf-link" href="https://www.xcc.edu.cn/dwyx/695804/695806/718205/2023102516484631435.pdf" target="_blank" rel="noopener" style="background:var(--tag-disease-bg)">
+    🦠 <b>动物寄生虫病学实训教程（西昌学院PDF）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">含肝片吸虫/棘球蚴/双腔吸虫等实训检查方法</span>
+  </a>
+</div>
+
+<h3 style="margin-top:18px">在线课程平台</h3>
+<div class="dl-box">
+  <a class="pdf-link" href="https://coursehome.zhihuishu.com/courseHome/1000094384" target="_blank" rel="noopener" style="background:var(--tag-disease-bg)">
+    📚 <b>动物检疫检验学（智慧树在线课程）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">高校系统课程 · 可在线学习完整检疫检验学</span>
+  </a>
+  <a class="pdf-link" href="https://www.icourse163.org/learn/CAU-1449272162" target="_blank" rel="noopener" style="background:var(--tag-disease-bg)">
+    📚 <b>兽医寄生虫学（中国农业大学·中国大学MOOC）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">含肝片吸虫/棘球蚴/多头蚴/肺线虫等 · 系统讲解致病机制和诊断</span>
+  </a>
+  <a class="pdf-link" href="https://apps.apple.com/us/app/动物疫情防治员考试聚题库-考试宝典/id1582751290" target="_blank" rel="noopener" style="background:var(--tag-disease-bg)">
+    📱 <b>动物疫情防治员考试聚题库（App）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">iOS/安卓 · 历年真题+模拟试卷 · 限时全真模考</span>
+  </a>
+  <a class="pdf-link" href="https://apps.apple.com/tr/app/执业兽医考试题库大全/id1255736365" target="_blank" rel="noopener" style="background:var(--tag-disease-bg)">
+    📱 <b>执业兽医考试题库大全（App）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">国家执业兽医资格考试全科题库 · A1-A4/B1型题</span>
+  </a>
+  <a class="pdf-link" href="http://shouyi.webs.yueshuian.com/index.html" target="_blank" rel="noopener" style="background:var(--tag-disease-bg)">
+    📱 <b>执业兽医牛题库（牛羊疾病专项）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">牛羊疾病临床诊断和治疗专项题库 · 含历年真题</span>
+  </a>
+</div>
+
+<h3 style="margin-top:18px">官方权威网站</h3>
+<div class="dl-box">
+  <a class="pdf-link" href="http://yyj.moa.gov.cn/tzgg/202304/t20230404_6424723.htm" target="_blank" rel="noopener" style="background:var(--tag-law-bg)">
+    🏛️ <b>农业农村部·22个检疫规程发布通知（农牧发〔2023〕16号）</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">官方原始公告页面 · 含全部附件目录</span>
+  </a>
+  <a class="pdf-link" href="https://xmsyj.moa.gov.cn" target="_blank" rel="noopener" style="background:var(--tag-law-bg)">
+    🏛️ <b>农业农村部畜牧兽医局</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">最新政策法规 · 疫情通报 · 技术规范发布</span>
+  </a>
+  <a class="pdf-link" href="http://www.ivdc.org.cn" target="_blank" rel="noopener" style="background:var(--tag-law-bg)">
+    🏛️ <b>中国兽药信息网</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">兽药法规 · 疫病名录 · 检测标准查询</span>
+  </a>
+  <a class="pdf-link" href="https://std.samr.gov.cn" target="_blank" rel="noopener" style="background:var(--tag-law-bg)">
+    🏛️ <b>全国标准信息公共服务平台</b><br>
+    <span style="font-size:.78rem;color:var(--ink-500)">国标查询 · 口蹄疫/布病诊断技术(GB/T)等标准</span>
+  </a>
+</div>
+</div>
+
+<!-- 十二、学习路线 -->
+<div class="section">
+<h2>💡 十二、推荐学习路线</h2>
+<ul>
+<li><b>第一步：</b>下载上方PDF，通读《牛屠宰检疫规程》和《羊屠宰检疫规程》原文</li>
+<li><b>第二步：</b>结合本页面在线解析，理解每种疫病的病变特征和处置方式</li>
+<li><b>第三步：</b>观看B站「国家级精品课」视频，建立系统知识框架</li>
+<li><b>第四步：</b>回到<a onclick="location.href='/quiz/?v=9'" style="color:var(--brand);cursor:pointer;font-weight:700">刷题主页</a>，进入<b>学习模式</b>刷600题（选完即判分）</li>
+<li><b>第五步：</b>进入<b>模拟考试</b>限时检验，查漏补缺，重点复习错题</li>
+<li><b>第六步：</b>补充练习外部真题（执业兽医真题、赛项试题），扩大题量</li>
+<li><b>第七步：</b>考前反复看"高频考点速记"，确保口诀烂熟于心</li>
+</ul>
+</div>
+
+</div>
+</body>
+</html>

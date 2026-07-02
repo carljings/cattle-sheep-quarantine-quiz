@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>牛羊屠宰检疫员考试刷题系统</title>
+<script src="data/questions.js"></script>
+<style>
+/* === DESIGN SYSTEM (impeccable-compliant) === */
+/* Color tokens — Restrained strategy, one brand accent */
+:root{
+  /* Ink ramp (text) */
+  --ink-900:#1a1612; --ink-700:#3d362e; --ink-500:#6b6359; --ink-400:#8a8278;
+  /* Brand accent: deep oxblood (committed, identity) */
+  --brand:#7a1f1f; --brand-hover:#631818;
+  /* Semantic */
+  --success:#1b7a3e; --error:#9b2222;
+  /* Surfaces — tinted neutral toward brand hue (low chroma), NOT cream */
+  --surface:#faf8f5; --surface-raised:#ffffff; --surface-sunken:#f0ede8;
+  /* Module tag tints (semantic, low saturation) */
+  --tag-law-bg:#f3e3e3; --tag-law-fg:#7a1f1f;
+  --tag-rule-bg:#f5ece0; --tag-rule-fg:#8a5a1a;
+  --tag-disease-bg:#e3eee5; --tag-disease-fg:#1b5e35;
+  --tag-skill-bg:#e3e8f0; --tag-skill-fg:#1a3a6b;
+  /* Lines */
+  --border:#e0dad2; --border-strong:#c9c0b3;
+  /* Radius scale: 4 / 8 / 12 */
+  --r-sm:4px; --r-md:8px; --r-lg:12px;
+  /* Shadow: single, subtle, no ghost-card pairing */
+  --shadow:0 1px 3px rgba(26,22,18,.08);
+  --shadow-lg:0 4px 16px rgba(26,22,18,.1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--surface);color:var(--ink-900);line-height:1.65;
+  -webkit-font-smoothing:antialiased;text-wrap:pretty;
+}
+h1,h2,h3{font-family:Georgia,"Songti SC","SimSun",serif;text-wrap:balance;letter-spacing:-0.01em}
+.container{max-width:820px;margin:0 auto;padding:20px}
+
+/* === Header === */
+.header{background:var(--brand);color:#fff;padding:36px 20px 28px;text-align:center}
+.header h1{font-size:1.6rem;font-weight:700;margin-bottom:8px;color:#fff}
+.header p{font-size:.85rem;opacity:.82}
+.header .stats{margin-top:16px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.header .stats span{
+  background:rgba(255,255,255,.12);padding:5px 14px;
+  border-radius:var(--r-md);font-size:.78rem;letter-spacing:.01em;
+}
+
+/* === Home nav cards === */
+.nav-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0}
+.nav-card{
+  background:var(--surface-raised);border-radius:var(--r-lg);padding:28px 24px;
+  text-align:center;cursor:pointer;border:1px solid var(--border);
+  transition:box-shadow .2s ease,transform .2s ease;box-shadow:var(--shadow);
+}
+.nav-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.nav-card .icon{font-size:2.2rem;margin-bottom:10px;line-height:1}
+.nav-card h2{font-size:1.15rem;color:var(--ink-900);margin-bottom:8px}
+.nav-card p{font-size:.82rem;color:var(--ink-500);line-height:1.6}
+
+/* === Module filter === */
+.module-filter{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 24px}
+.module-filter button{
+  padding:6px 16px;border:1px solid var(--border);background:var(--surface-raised);
+  border-radius:var(--r-sm);font-size:.82rem;cursor:pointer;color:var(--ink-700);
+  transition:border-color .15s,color .15s,background .15s;
+}
+.module-filter button:hover{border-color:var(--brand);color:var(--brand)}
+.module-filter button.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+/* === Question card === */
+.q-card{
+  background:var(--surface-raised);border-radius:var(--r-lg);padding:22px 24px;
+  margin-bottom:16px;box-shadow:var(--shadow);border:1px solid var(--border);
+}
+.q-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.q-tag{padding:2px 10px;border-radius:var(--r-sm);font-size:.72rem;font-weight:600}
+.q-tag.t-law{background:var(--tag-law-bg);color:var(--tag-law-fg)}
+.q-tag.t-rule{background:var(--tag-rule-bg);color:var(--tag-rule-fg)}
+.q-tag.t-disease{background:var(--tag-disease-bg);color:var(--tag-disease-fg)}
+.q-tag.t-skill{background:var(--tag-skill-bg);color:var(--tag-skill-fg)}
+.q-type,.q-num{font-size:.78rem;color:var(--ink-500)}
+.q-text{font-size:1rem;margin:8px 0 16px;font-weight:600;color:var(--ink-900);line-height:1.6}
+.q-options{display:flex;flex-direction:column;gap:8px}
+.q-option{
+  display:flex;align-items:flex-start;gap:12px;padding:12px 16px;
+  border:1px solid var(--border);border-radius:var(--r-md);cursor:pointer;
+  transition:border-color .15s,background .15s;font-size:.92rem;color:var(--ink-900);
+}
+.q-option:hover{border-color:var(--brand)}
+.q-option.selected{border-color:var(--brand);background:#fdf6f6}
+.q-option.correct{border-color:var(--success);background:var(--tag-disease-bg)}
+.q-option.wrong{border-color:var(--error);background:var(--tag-law-bg)}
+.q-option .opt-label{font-weight:700;min-width:20px;color:var(--ink-400)}
+.q-option.correct .opt-label{color:var(--success)}
+.q-option.correct{color:var(--tag-disease-fg);font-weight:500}
+.q-option.wrong .opt-label{color:var(--error)}
+
+/* === Explanation (no side-stripe; use bg tint + label icon) === */
+.q-explain{
+  margin-top:14px;padding:14px 18px;background:var(--surface-sunken);
+  border-radius:var(--r-md);font-size:.85rem;display:none;
+}
+.q-explain.show{display:block}
+.q-explain .ans{color:var(--success);font-weight:700;margin-bottom:6px}
+.q-explain .basis{color:var(--tag-rule-fg);font-size:.8rem;margin-top:6px;font-weight:500}
+.q-explain .exp{color:var(--ink-500);font-size:.8rem;margin-top:3px}
+
+/* === Buttons === */
+.btn{display:inline-block;padding:10px 26px;border:none;border-radius:var(--r-sm);font-size:.92rem;cursor:pointer;transition:background .15s;font-weight:500}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-hover)}
+.btn-outline{background:transparent;border:1px solid var(--brand);color:var(--brand)}
+.btn-outline:hover{background:var(--tag-law-bg)}
+.btn-sm{padding:6px 16px;font-size:.8rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* === Bottom nav === */
+.bottom-nav{
+  display:flex;justify-content:space-between;align-items:center;margin:20px 0;
+  padding:12px 20px;background:var(--surface-raised);border-radius:var(--r-lg);
+  box-shadow:var(--shadow);border:1px solid var(--border);
+}
+
+/* === Exam result === */
+.exam-result{text-align:center;padding:36px 20px;background:var(--surface-raised);border-radius:var(--r-lg);margin:20px 0;box-shadow:var(--shadow);border:1px solid var(--border)}
+.exam-result .score{font-size:3.5rem;font-weight:800;margin:12px 0;font-family:Georgia,serif}
+.exam-result .score.pass{color:var(--success)}
+.exam-result .score.fail{color:var(--error)}
+.exam-result .detail{font-size:.85rem;color:var(--ink-500);margin:6px 0}
+
+/* === Pages === */
+.page{display:none}
+.page.active{display:block}
+
+/* === Progress bar === */
+.progress-bar{height:5px;background:var(--surface-sunken);border-radius:var(--r-sm);margin:10px 0;overflow:hidden}
+.progress-bar .fill{height:100%;background:var(--brand);transition:width .3s ease}
+
+/* === Guide sections (no side-stripe; use heading + bg block) === */
+.guide-section{background:var(--surface-raised);border-radius:var(--r-lg);padding:24px;margin-bottom:16px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.guide-section h3{color:var(--ink-900);margin-bottom:14px;font-size:1.05rem;font-weight:700;padding-bottom:8px;border-bottom:2px solid var(--brand)}
+.guide-section ul{padding-left:20px;font-size:.88rem;line-height:2;color:var(--ink-700)}
+.guide-section ul b{color:var(--ink-900)}
+.guide-section .tip{background:var(--tag-rule-bg);padding:12px 16px;margin:10px 0;border-radius:var(--r-md);font-size:.85rem;color:var(--ink-700)}
+.guide-section .tip b{color:var(--tag-rule-fg)}
+.guide-section .warn{background:var(--tag-law-bg);padding:12px 16px;margin:10px 0;border-radius:var(--r-md);font-size:.85rem;color:var(--ink-700)}
+.guide-section .warn b{color:var(--error)}
+
+@media(max-width:600px){
+.nav-cards{grid-template-columns:1fr}
+.header h1{font-size:1.3rem}
+.header{padding:24px 16px 20px}
+.q-text{font-size:.95rem}
+.container{padding:12px}
+.q-card{padding:16px;margin-bottom:12px}
+.q-option{padding:14px 14px;font-size:.95rem;min-height:48px}
+/* 增大触控热区，防止误触 */
+.q-option .opt-label{min-width:24px}
+.btn{padding:12px 24px;font-size:.95rem}
+.btn-sm{padding:10px 18px}
+.module-filter button{padding:8px 16px;font-size:.82rem}
+.bottom-nav{padding:10px 16px}
+.header .stats{gap:8px}
+.header .stats span{font-size:.72rem;padding:4px 10px}
+.guide-section{padding:18px}
+.guide-section ul{font-size:.85rem}
+}
+
+/* 触控设备：禁用hover，增大点击区 */
+@media(hover:none) and (pointer:coarse){
+.q-option:hover{border-color:var(--border)}
+.nav-card:hover{transform:none;box-shadow:var(--shadow)}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🐄🐑 牛羊屠宰检疫员考试刷题系统</h1>
+  <p>依据《动物防疫法》《牛屠宰检疫规程》《羊屠宰检疫规程》（农牧发〔2023〕16号）编写</p>
+  <div class="stats">
+    <span>📋 题库：600题</span>
+    <span>📚 单选393 / 多选86 / 判断121</span>
+    <span>✅ 每题标注法规依据</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ====== 首页 ====== -->
+<div id="page-home" class="page active">
+  <div class="nav-cards">
+    <div class="nav-card study" onclick="goPage('study')">
+      <div class="icon">📖</div>
+      <h2>学习模式</h2>
+      <p>按模块顺序刷题<br>即时查看答案解析<br>支持模块筛选</p>
+    </div>
+    <div class="nav-card exam" onclick="goPage('exam-setup')">
+      <div class="icon">📝</div>
+      <h2>模拟考试</h2>
+      <p>随机抽题组卷<br>限时作答自动计分<br>考后查看错题解析</p>
+    </div>
+  </div>
+  <div class="nav-cards">
+    <div class="nav-card" onclick="goPage('guide')" style="grid-column:span 2">
+      <div class="icon">📋</div>
+      <h2>考试指南</h2>
+      <p>考试流程 · 题型说明 · 注意事项 · 备考建议</p>
+    </div>
+  </div>
+  <div class="nav-cards">
+    <div class="nav-card" onclick="location.href='docs.html'" style="grid-column:span 2">
+      <div class="icon">📚</div>
+      <h2>学习资料</h2>
+      <p>13份法规PDF · B站视频课程 · 外部真题题库 · 免费学习</p>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 学习模式 ====== -->
+<div id="page-study" class="page">
+  <div class="bottom-nav">
+    <button class="btn btn-outline btn-sm" onclick="goPage('home')">← 返回首页</button>
+    <span id="study-progress" style="font-size:13px;color:var(--ink-500)"></span>
+  </div>
+  <div class="module-filter" id="study-filter">
+    <button class="active" onclick="setStudyFilter('全部',this)">全部</button>
+    <button onclick="setStudyFilter('法律法规',this)">法律法规</button>
+    <button onclick="setStudyFilter('牛检疫规程',this)">牛检疫规程</button>
+    <button onclick="setStudyFilter('羊检疫规程',this)">羊检疫规程</button>
+    <button onclick="setStudyFilter('疫病知识',this)">疫病知识</button>
+    <button onclick="setStudyFilter('操作技能',this)">操作技能</button>
+  </div>
+  <div class="progress-bar"><div class="fill" id="study-progress-bar" style="width:0%"></div></div>
+  <div id="study-list"></div>
+  <div id="study-sentinel" style="height:1px"></div>
+  <div id="study-end-tip" style="text-align:center;padding:20px;color:var(--ink-400);font-size:.85rem;display:none">已加载全部题目 🎉</div>
+</div>
+
+<!-- ====== 考试设置 ====== -->
+<div id="page-exam-setup" class="page">
+  <div class="bottom-nav">
+    <button class="btn btn-outline btn-sm" onclick="goPage('home')">← 返回首页</button>
+  </div>
+  <div class="guide-section" style="text-align:center">
+    <h3 style="text-align:center;border:none;padding:0">📝 模拟考试设置</h3>
+    <p style="color:var(--ink-500);margin:10px 0">系统将随机抽取题目组成试卷，限时作答</p>
+    <div style="margin:16px 0">
+      <label style="font-size:14px">题目数量：</label>
+      <select id="exam-count" style="padding:6px 12px;font-size:15px;border:1.5px solid var(--border);border-radius:var(--r-sm)">
+        <option value="50">50题（快速模拟）</option>
+        <option value="100" selected>100题（标准模拟）</option>
+        <option value="150">150题（强化模拟）</option>
+      </select>
+    </div>
+    <div style="margin:16px 0">
+      <label style="font-size:14px">考试时长：</label>
+      <select id="exam-time" style="padding:6px 12px;font-size:15px;border:1.5px solid var(--border);border-radius:var(--r-sm)">
+        <option value="30">30分钟</option>
+        <option value="60" selected>60分钟</option>
+        <option value="90">90分钟</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" onclick="startExam()" style="margin-top:10px;font-size:16px;padding:12px 36px">开始考试</button>
+  </div>
+</div>
+
+<!-- ====== 考试答题 ====== -->
+<div id="page-exam" class="page">
+  <div class="bottom-nav">
+    <span id="exam-timer" style="font-size:16px;font-weight:bold;color:var(--brand)">⏱ 60:00</span>
+    <span id="exam-info" style="font-size:13px;color:var(--ink-500)"></span>
+    <button class="btn btn-primary btn-sm" onclick="submitExam()">交卷</button>
+  </div>
+  <div class="progress-bar"><div class="fill" id="exam-progress-bar" style="width:0%"></div></div>
+  <div id="exam-list"></div>
+  <div class="bottom-nav" style="justify-content:center">
+    <button class="btn btn-primary" onclick="submitExam()">提交试卷</button>
+  </div>
+</div>
+
+<!-- ====== 考试结果 ====== -->
+<div id="page-exam-result" class="page">
+  <div class="bottom-nav">
+    <button class="btn btn-outline btn-sm" onclick="goPage('home')">← 返回首页</button>
+    <button class="btn btn-outline btn-sm" onclick="goPage('exam-setup')">再考一次</button>
+  </div>
+  <div id="result-content"></div>
+</div>
+
+<!-- ====== 考试指南 ====== -->
+<div id="page-guide" class="page">
+  <div class="bottom-nav">
+    <button class="btn btn-outline btn-sm" onclick="goPage('home')">← 返回首页</button>
+  </div>
+
+  <div class="guide-section">
+    <h3>一、考试概况</h3>
+    <ul>
+      <li><b>考试性质：</b>由各地农业农村部门组织，使用中国动物疫病预防控制中心统一考核系统和试题库</li>
+      <li><b>考试形式：</b>在线机考（集中闭卷计算机考试）</li>
+      <li><b>考试时长：</b>一般为60分钟</li>
+      <li><b>考核依据：</b>《动物防疫法》《牛屠宰检疫规程》《羊屠宰检疫规程》（农牧发〔2023〕16号）</li>
+    </ul>
+  </div>
+
+  <div class="guide-section">
+    <h3>二、考试题型</h3>
+    <ul>
+      <li><b>单选题：</b>每题4个选项，只有1个正确答案。主要考查法律法规条文、检疫流程、疫病病变特征等知识点。</li>
+      <li><b>多选题：</b>每题4个选项，有2个及以上正确答案（多选、少选、错选均不得分）。主要考查综合判断能力。</li>
+      <li><b>判断题：</b>判断对错。主要考查法律法规和操作规范的细节。</li>
+    </ul>
+    <div class="tip">💡 <b>题型技巧：</b>多选题是丢分重灾区，需逐项判断，不可只凭感觉。判断题注意"可以/不得/必须"等关键词。</div>
+  </div>
+
+  <div class="guide-section">
+    <h3>三、考试内容与分值分布</h3>
+    <ul>
+      <li><b>法律法规（约25%）：</b>《动物防疫法》，重点掌握预防为主方针、检疫出证主体、无害化处理、疫病分类（一二三类）</li>
+      <li><b>牛检疫规程（约25%）：</b>《牛屠宰检疫规程》全流程，检疫对象：口蹄疫、牛结核病、布鲁氏菌病、炭疽、牛传染性胸膜肺炎。重点：结核结节、炭疽巨脾、虎斑心</li>
+      <li><b>羊检疫规程（约20%）：</b>《羊屠宰检疫规程》，检疫对象9种：口蹄疫、小反刍兽疫、羊痘、炭疽、布病、蓝舌病、胸膜肺炎、棘球蚴、片形吸虫。重点：包虫囊（肝肺）、羊痘疹、肝片吸虫</li>
+      <li><b>疫病知识（约20%）：</b>炭疽（脾肿大煤焦油血）、口蹄疫（水疱虎斑心）、牛结核（干酪结节）、布鲁氏菌病（人畜共患波浪热）、棘球蚴（包虫囊）、小反刍兽疫</li>
+      <li><b>操作技能（约10%）：</b>各部位检查方法、个人防护（重点炭疽和布病防护）、出证流程、无害化处理</li>
+    </ul>
+  </div>
+
+  <div class="guide-section">
+    <h3>四、考试流程</h3>
+    <ul>
+      <li><b>1. 报名审核：</b>由所在屠宰企业统一向农业农村部门报名，提交学历、培训证明等材料</li>
+      <li><b>2. 考前准备：</b>考试前30分钟凭有效身份证件入场，熟悉机考操作</li>
+      <li><b>3. 正式考试：</b>计算机闭卷答题，系统自动计时，到时自动交卷</li>
+      <li><b>4. 成绩公布：</b>考试结束后系统自动评分，一般当场或当日公布成绩</li>
+      <li><b>5. 证书发放：</b>成绩合格者由农业农村部门核发兽医卫生检验人员证书</li>
+    </ul>
+    <div class="tip">💡 <b>证书有效期：</b>一般需定期复审或继续教育，具体以当地规定为准。</li>
+    </ul>
+  </div>
+
+  <div class="guide-section">
+    <h3>五、注意事项</h3>
+    <div class="warn">⚠️ <b>必带物品：</b>有效身份证件（身份证原件），缺一不可。</div>
+    <div class="warn">⚠️ <b>严禁事项：</b>不得携带手机、资料进入考场；不得交头接耳；不得替考。</div>
+    <ul style="margin-top:10px">
+      <li>考试前确认考场地址和时间，提前到达，避免迟到</li>
+      <li>熟悉计算机基本操作（鼠标点击、选项切换）</li>
+      <li>答题时注意审题，特别是多选题和判断题的关键词</li>
+      <li>不确定的题目先标记，最后回头检查</li>
+      <li>注意时间分配，单选题控制在30秒内，留足多选题时间</li>
+      <li>提交前检查是否所有题目均已作答（未答题不得分）</li>
+    </ul>
+  </div>
+
+  <div class="guide-section">
+    <h3>六、备考建议</h3>
+    <ul>
+      <li><b>第一阶段（通读）：</b>通读《牛屠宰检疫规程》《羊屠宰检疫规程》全文，理解完整流程</li>
+      <li><b>第二阶段（分类练）：</b>用"学习模式"按模块刷题，重点突破牛/羊检疫规程和疫病知识</li>
+      <li><b>第三阶段（模拟考）：</b>用"模拟考试"限时练习，适应考试节奏</li>
+      <li><b>第四阶段（查漏补缺）：</b>重点复习错题，理解每题的法规依据</li>
+    </ul>
+    <div class="tip">💡 <b>牛检疫5对象：</b>口蹄疫、牛结核、布病、炭疽、胸膜肺炎。<b>羊检疫9对象：</b>口蹄疫、小反刍兽疫、羊痘、炭疽、布病、蓝舌病、胸膜肺炎、棘球蚴、片形吸虫。炭疽巨脾煤焦油血（禁剖检），结核干酪钙化结节，布病人畜共患高温处理，包虫囊查肝肺。</div>
+  </div>
+
+  <div class="guide-section">
+    <h3>七、核心知识点速记</h3>
+    <ul>
+      <li><b>预防为主</b>——动物防疫基本方针</li>
+      <li><b>定点屠宰、集中检疫</b>——畜禽屠宰基本制度</li>
+      <li><b>官方兽医出证</b>——检疫证明出证主体（企业人员无权）</li>
+      <li><b>24个月</b>——检疫记录保存期限</li>
+      <li><b>炭疽巨脾煤焦油血</b>——炭疽特征（疑似严禁剖检！）</li>
+      <li><b>干酪样钙化结节</b>——牛结核病特征</li>
+      <li><b>虎斑心</b>——口蹄疫心肌特征</li>
+      <li><b>水疱烂斑</b>——口蹄疫口腔蹄部特征</li>
+      <li><b>包虫囊（肝肺）</b>——棘球蚴病特征</li>
+      <li><b>波浪热</b>——布鲁氏菌病人感染特征</li>
+      <li><b>布病/炭疽</b>——阳性胴体须高温处理后利用</li>
+      <li><b>蓝舌病</b>——舌发绀呈蓝色，库蠓传播</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ====== 学习资料 ====== -->
+<div id="page-docs" class="page">
+  <div class="bottom-nav">
+    <button class="btn btn-outline btn-sm" onclick="goPage('home')">← 返回首页</button>
+    <span style="font-size:.8rem;color:var(--ink-500)">向下滚动查看全部内容</span>
+  </div>
+
+  <div class="guide-section">
+    <h3>📄 一、官方法规PDF下载</h3>
+    <p style="color:var(--ink-500);font-size:.85rem;margin-bottom:14px">点击文件名即可下载，全部免费</p>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <a href="docs/law-animal-epidemic-prevention.pdf" target="_blank" style="display:block;padding:14px 16px;background:var(--tag-law-bg);border-radius:var(--r-md);text-decoration:none;color:var(--ink-900)">
+        <span style="font-size:1.2rem">📕</span> <b>《动物防疫法》（2021修订版）</b>
+        <span style="display:block;font-size:.78rem;color:var(--ink-500);margin-top:2px">点击打开 · 考试法律基础全文 · 335KB</span>
+      </a>
+      <a href="docs/quarantine-procedures-22.pdf" target="_blank" style="display:block;padding:14px 16px;background:var(--tag-rule-bg);border-radius:var(--r-md);text-decoration:none;color:var(--ink-900)">
+        <span style="font-size:1.2rem">📗</span> <b>22个动物检疫规程（含牛羊屠宰）</b>
+        <span style="display:block;font-size:.78rem;color:var(--ink-500);margin-top:2px">点击打开 · 农牧发〔2023〕16号 · 2.0MB</span>
+      </a>
+      <a href="docs/cattle-quarantine-guide.pdf" target="_blank" style="display:block;padding:14px 16px;background:var(--tag-disease-bg);border-radius:var(--r-md);text-decoration:none;color:var(--ink-900)">
+        <span style="font-size:1.2rem">📘</span> <b>牛屠宰检疫规程（图解版）</b>
+        <span style="display:block;font-size:.78rem;color:var(--ink-500);margin-top:2px">点击打开 · 含病变图解 · 3.0MB</span>
+      </a>
+      <a href="docs/sheep-quarantine-procedure.pdf" target="_blank" style="display:block;padding:14px 16px;background:var(--tag-skill-bg);border-radius:var(--r-md);text-decoration:none;color:var(--ink-900)">
+        <span style="font-size:1.2rem">📙</span> <b>羊屠宰检疫规程（全文）</b>
+        <span style="display:block;font-size:.78rem;color:var(--ink-500);margin-top:2px">点击打开 · 完整操作程序 · 306KB</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="guide-section">
+    <h3>🔑 二、牛屠宰检疫对象详解（5种）</h3>
+
+    <p style="font-weight:700;color:var(--brand);margin:12px 0 6px;font-size:.95rem">1. 口蹄疫（一类疫病）</p>
+    <ul>
+      <li><b>病原：</b>口蹄疫病毒（FMDV），有7个血清型，交叉免疫弱</li>
+      <li><b>易感动物：</b>牛、羊等偶蹄动物</li>
+      <li><b>头蹄病变：</b>口腔、舌面、齿龈、蹄冠、蹄叉出现<b>水疱和烂斑</b></li>
+      <li><b>心脏特征：</b>心肌出现灰黄色条纹，与正常心肌交替呈"<b>虎斑心</b>"</li>
+      <li><b>处置：</b>发现一类疫病立即停宰、封锁、上报、扑杀</li>
+    </ul>
+
+    <p style="font-weight:700;color:var(--brand);margin:16px 0 6px;font-size:.95rem">2. 牛结核病（二类疫病）</p>
+    <ul>
+      <li><b>病原：</b>牛分枝杆菌（抗酸染色阳性杆菌）</li>
+      <li><b>典型病变：</b>肺脏、肺门淋巴结出现<b>干酪样坏死结节</b>，可发生<b>钙化</b>；胸膜可见"<b>珍珠样结节</b>"（珍珠病）</li>
+      <li><b>人畜共患：</b>可通过未消毒的病牛乳感染人类</li>
+      <li><b>筛查方法：</b>结核菌素试验（皮试）</li>
+    </ul>
+
+    <p style="font-weight:700;color:var(--brand);margin:16px 0 6px;font-size:.95rem">3. 布鲁氏菌病（二类疫病）</p>
+    <ul>
+      <li><b>病原：</b>布鲁氏菌（革兰氏阴性小球杆菌）</li>
+      <li><b>母畜病变：</b><b>子宫内膜炎、乳房炎</b>，常导致流产</li>
+      <li><b>公畜病变：</b><b>睾丸炎、附睾炎</b></li>
+      <li><b>人畜共患：</b>人感染表现为"<b>波浪热</b>"（反复发热），通过接触感染（伤口、黏膜）</li>
+      <li><b>处置：</b>阳性胴体及内脏须经<b>高温处理后</b>方可利用，检疫人员须做好个人防护</li>
+    </ul>
+
+    <p style="font-weight:700;color:var(--brand);margin:16px 0 6px;font-size:.95rem">4. 炭疽（二类疫病）⚠️重点</p>
+    <ul>
+      <li><b>病原：</b>炭疽芽孢杆菌，可形成<b>芽孢</b>（在土壤中存活数十年）</li>
+      <li><b>典型病变：</b>脾脏<b>极度肿大、软化呈煤焦油样</b>（黑色）；血液<b>凝固不良</b>；皮下胶样浸润</li>
+      <li><b>血液涂片：</b>可见竹节状排列的粗大杆菌</li>
+      <li><b>致死性人畜共患病</b>，检疫人员须严格防护</li>
+      <li><b>⚠️应急处置：</b>疑似炭疽<b>严禁剖检</b>（防止芽孢扩散污染环境）！立即停宰、封锁现场、采样镜检确诊</li>
+    </ul>
+
+    <p style="font-weight:700;color:var(--brand);margin:16px 0 6px;font-size:.95rem">5. 牛传染性胸膜肺炎（牛肺疫）</p>
+    <ul>
+      <li><b>病原：</b>丝状支原体</li>
+      <li><b>肺部特征：</b>不同肝变期（红色、灰黄色）交替，呈"<b>大理石样</b>"花纹；纤维素性胸膜肺炎，肺与胸膜粘连</li>
+    </ul>
+  </div>
+
+  <div class="guide-section">
+    <h3>🔑 三、羊屠宰检疫对象详解（9种）</h3>
+
+    <p style="font-weight:700;color:var(--brand);margin:12px 0 6px;font-size:.95rem">1-2. 口蹄疫、炭疽</p>
+    <ul>
+      <li>同牛，病变特征和处置方式一致（见上方牛检疫）</li>
+      <li>口蹄疫：蹄冠、口腔水疱烂斑，虎斑心</li>
+      <li>炭疽：巨脾煤焦油血，严禁剖检</li>
+    </ul>
+
+    <p style="font-weight:700;color:var(--brand);margin:16px 0 6px;font-size:.95rem">3. 小反刍兽疫（一类疫病）</p>
+    <ul>
+      <li><b>病原：</b>小反刍兽疫病毒（PPRV），副黏病毒科</li>
+      <li><b>易感动物：</b>只感染山羊和绵羊</li>
+      <li><b>特征病变：</b>口腔黏膜出现<b>糜烂和伪膜</b></li>
+      <li><b>致死率：</b>易感羊群中可达<b>90%以上</b></li>
+    </ul>
+
+    <p style="font-weight:700;color:var(--brand);margin:16px 0 6px;font-size:.95rem">4. 绵羊痘和山羊痘（二类疫病）</p>
+    <ul>
+      <li><b>病原：</b>痘病毒</li>
+      <li><b>特征病变：</b>皮肤出现<b>丘疹→水疱→脓疱→结痂</b>四阶段痘疹</li>
+      <li><b>内脏：</b>肺部可见结节，肾脏出血点</li>
+    </ul>
+
+    <p style="font-weight:700;color:var(--brand);margin:16px 0 6px;font-size:.95rem">5. 布鲁氏菌病</p>
+    <ul>
+      <li>同牛，人畜共患，阳性胴体高温处理后利用</li>
+    </ul>
+
+    <p style="font-weight:700;color:var(--brand);margin:16px 0 6px;font-size:.95rem">6. 蓝舌病（二类疫病）</p>
+    <ul>
+      <li><b>命名由来：</b>患病动物<b>舌头发绀呈蓝色</b></li>
+      <li><b>传播媒介：</b>主要通过<b>库蠓</b>（吸血昆虫）传播</li>
+      <li><b>临床表现：</b>舌发绀、口腔溃烂</li>
+      <li><b>不感染人</b></li>
+    </ul>
+
+    <p style="font-weight:700;color:var(--brand);margin:16px 0 6px;font-size:.95rem">7. 山羊传染性胸膜肺炎（二类疫病）</p>
+    <ul>
+      <li><b>病原：</b><b>支原体</b>（注意：不是病毒！）</li>
+      <li><b>肺部特征：</b>肺脏肝变、纤维素性胸膜肺炎</li>
+    </ul>
+
+    <p style="font-weight:700;color:var(--brand);margin:16px 0 6px;font-size:.95rem">8. 棘球蚴病 / 包虫病（二类疫病）⚠️重点</p>
+    <ul>
+      <li><b>病原：</b>棘球绦虫的幼虫（棘球蚴）</li>
+      <li><b>好发器官：</b><b>肝脏和肺脏</b>，触摸脏器表面有无<b>囊性突起</b>（包虫囊）</li>
+      <li><b>包虫囊内容：</b>囊液和原头蚴</li>
+      <li><b>生活史：</b>终末宿主是<b>犬</b>，中间宿主是<b>牛羊</b></li>
+      <li><b>人畜共患</b>寄生虫病，人误食虫卵可感染</li>
+      <li><b>处置：</b>含包虫囊的器官须<b>无害化处理</b></li>
+    </ul>
+
+    <p style="font-weight:700;color:var(--brand);margin:16px 0 6px;font-size:.95rem">9. 片形吸虫病 / 肝片吸虫病（二类疫病）</p>
+    <ul>
+      <li><b>寄生部位：</b>成虫寄生于<b>肝脏胆管</b></li>
+      <li><b>形态特征：</b>叶片状虫体</li>
+      <li><b>肝脏损害：</b>胆管壁增厚、肝硬化，表面凹凸不平有瘢痕</li>
+    </ul>
+  </div>
+
+  <div class="guide-section">
+    <h3>📋 四、屠宰检疫完整流程（牛羊通用）</h3>
+    <ul>
+      <li><b>① 监督查验</b>（进场第一关）：查验《动物检疫合格证明》、畜禽标识、了解运输途中情况、检查运输工具消毒情况。无证无标<b>不准屠宰</b>。</li>
+      <li><b>② 检疫申报</b>：由货主或屠宰企业在<b>屠宰前6小时</b>向官方兽医申报。</li>
+      <li><b>③ 宰前检查</b>：分<b>入场检查</b>和<b>送宰前检查</b>两个阶段。先<b>群体检查</b>（观察精神、呼吸、运动姿势、采食饮水），发现异常再<b>个体检查</b>（体温、粪尿、可视黏膜等）。</li>
+      <li><b>④ 同步检疫</b>（核心环节）：与屠宰流程同步进行：
+        <ul style="margin-top:4px">
+          <li><b>头蹄检查：</b>检查口腔、鼻镜、蹄冠有无水疱烂斑；剖检下颌淋巴结</li>
+          <li><b>内脏检查：</b>心脏（虎斑心？赘生物？）→ 肺脏（结节？实变？肝变？）→ 肝脏（包虫囊？吸虫？坏死？）→ 脾脏（肿大？梗死？）→ 胃肠（出血？溃疡？）→ 肠系膜淋巴结</li>
+          <li><b>胴体检查：</b>皮肤、肌肉、脂肪、骨骼有无病变；剖检主要淋巴结（髂下、腹股沟等）</li>
+        </ul>
+      </li>
+      <li><b>⑤ 检疫结果处理</b>：合格→出具证明+加盖验讫印章；不合格→无害化处理</li>
+      <li><b>⑥ 检疫记录</b>：保存<b>24个月以上</b>，字迹清晰不得涂改</li>
+    </ul>
+  </div>
+
+  <div class="guide-section">
+    <h3>⚖️ 五、检疫结果判定与处置规则</h3>
+    <table style="width:100%;border-collapse:collapse;font-size:.85rem">
+      <tr style="background:var(--surface-sunken)">
+        <th style="padding:8px;border:1px solid var(--border);text-align:left">情况</th>
+        <th style="padding:8px;border:1px solid var(--border);text-align:left">处理方式</th>
+      </tr>
+      <tr><td style="padding:8px;border:1px solid var(--border)">检疫合格</td><td style="padding:8px;border:1px solid var(--border)">出具证明+加盖验讫印章</td></tr>
+      <tr><td style="padding:8px;border:1px solid var(--border)">局部病变</td><td style="padding:8px;border:1px solid var(--border)">修割病变部分后，其余可利用</td></tr>
+      <tr><td style="padding:8px;border:1px solid var(--border)">全身性病变</td><td style="padding:8px;border:1px solid var(--border)">整胴体及内脏无害化处理</td></tr>
+      <tr><td style="padding:8px;border:1px solid var(--border)">布鲁氏菌病阳性</td><td style="padding:8px;border:1px solid var(--border)"><b>高温处理后</b>方可利用</td></tr>
+      <tr><td style="padding:8px;border:1px solid var(--border)">发现一类疫病</td><td style="padding:8px;border:1px solid var(--border)"><b>立即停宰</b>、封锁、上报、扑杀</td></tr>
+      <tr><td style="padding:8px;border:1px solid var(--border)">炭疽疑似</td><td style="padding:8px;border:1px solid var(--border)"><b>严禁剖检</b>！停宰封锁、采样镜检</td></tr>
+    </table>
+  </div>
+
+  <div class="guide-section">
+    <h3>🧠 六、高频考点速记口诀</h3>
+    <div class="tip" style="font-size:.9rem;line-height:2.2">
+      <b>牛检疫5对象：</b>口蹄疫、牛结核、布病、炭疽、胸膜肺炎<br>
+      <b>羊检疫9对象：</b>口蹄疫、小反刍兽疫、羊痘、炭疽、布病、蓝舌病、胸膜肺炎、棘球蚴、片形吸虫<br><br>
+      <b>口蹄疫</b>→水疱烂斑+虎斑心<br>
+      <b>炭疽</b>→巨脾+煤焦油血+<b>严禁剖检</b><br>
+      <b>结核</b>→干酪样钙化结节+珍珠样胸膜<br>
+      <b>布病</b>→母畜流产+公畜睾丸炎+波浪热+<b>高温处理</b><br>
+      <b>包虫</b>→肝肺囊性包虫囊+犬是终末宿主<br>
+      <b>蓝舌病</b>→舌发绀蓝色+库蠓传播<br>
+      <b>小反刍</b>→口腔伪膜+致死率90%+只感染羊<br>
+      <b>羊痘</b>→丘疹水疱脓疱结痂<br>
+      <b>片形吸虫</b>→胆管寄生+肝硬化<br><br>
+      <b>关键数字：</b>检疫记录保存24个月 · 屠宰前6小时申报 · 布病高温处理 · 炭疽禁剖检
+    </div>
+  </div>
+
+  <div class="guide-section">
+    <h3>💡 七、学习路线</h3>
+    <ul>
+      <li><b>第一步：</b>下载上方PDF，通读《牛屠宰检疫规程》和《羊屠宰检疫规程》</li>
+      <li><b>第二步：</b>结合本页在线解析，理解每种疫病的病变特征</li>
+      <li><b>第三步：</b>进入<a onclick="goPage('study')" style="color:var(--brand);cursor:pointer">学习模式</a>刷题巩固（600题，选完即判分）</li>
+      <li><b>第四步：</b>进入<a onclick="goPage('exam-setup')" style="color:var(--brand);cursor:pointer">模拟考试</a>限时检验，查漏补缺</li>
+    </ul>
+  </div>
+
+</div>
+
+</div>
+
+<script>
+// ====== 全局状态 ======
+function moduleTagClass(mod){
+  return {'法律法规':'t-law','牛检疫规程':'t-rule','羊检疫规程':'t-rule','疫病知识':'t-disease','操作技能':'t-skill'}[mod]||'t-law';
+}
+let studyFilter = '全部';
+let studyShown = 0;
+const STUDY_PER_PAGE = 10;
+let examQuestions = [];
+let examAnswers = {};
+let examTimerInterval = null;
+let examTimeLeft = 0;
+
+// ====== 页面切换 ======
+function goPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  window.scrollTo(0,0);
+  if(name==='study'){ initStudy(); }
+  if(name==='exam'){ if(examTimerInterval) clearInterval(examTimerInterval); }
+}
+
+// ====== 学习模式 ======
+let studyObserver = null;
+
+function setStudyFilter(mod, btn){
+  studyFilter = mod;
+  studyShown = 0;
+  document.querySelectorAll('#study-filter button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  initStudy();
+}
+
+function initStudy(){
+  studyShown = 0;
+  document.getElementById('study-list').innerHTML = '';
+  document.getElementById('study-end-tip').style.display='none';
+  loadMoreStudy();
+  // 设置滚动自动加载观察器
+  if(studyObserver) studyObserver.disconnect();
+  studyObserver = new IntersectionObserver(entries=>{
+    if(entries[0].isIntersecting && studyShown < getFilteredQuestions().length){
+      loadMoreStudy();
+    }
+  }, {rootMargin: '300px'});
+  studyObserver.observe(document.getElementById('study-sentinel'));
+}
+
+function getFilteredQuestions(){
+  if(studyFilter==='全部') return QUESTIONS;
+  return QUESTIONS.filter(q=>q.module===studyFilter);
+}
+
+function loadMoreStudy(){
+  const all = getFilteredQuestions();
+  if(studyShown >= all.length) return;
+  const start = studyShown;
+  const end = Math.min(start + STUDY_PER_PAGE, all.length);
+  const list = document.getElementById('study-list');
+  const typeMap = {single:'单选', multiple:'多选', judge:'判断'};
+  const letterMap = ['A','B','C','D'];
+
+  for(let i=start; i<end; i++){
+    const q = all[i];
+    const qid = 'study-q-'+q.id;
+    const div = document.createElement('div');
+    div.className = 'q-card';
+    let optionsHtml = '';
+    q.options.forEach((opt, oi)=>{
+      optionsHtml += `<div class="q-option" onclick="toggleStudy('${qid}', ${oi}, ${q.type==='multiple'})" id="${qid}-opt-${oi}">
+        <span class="opt-label">${letterMap[oi]}.</span><span>${opt}</span></div>`;
+    });
+    div.innerHTML = `
+      <div class="q-meta">
+        <div>
+          <span class="q-tag ${moduleTagClass(q.module)}">${q.module}</span>
+          <span class="q-type">${typeMap[q.type]}</span>
+        </div>
+        <span class="q-num">第 ${i+1} / ${all.length} 题</span>
+      </div>
+      <div class="q-text">${q.question}</div>
+      <div class="q-options">${optionsHtml}</div>
+      ${q.type==='multiple' ? `<div class="multi-submit-wrap" id="${qid}-btn" style="text-align:center;margin-top:12px;display:none"><button class="btn btn-primary btn-sm" onclick="checkMulti(this,'${qid}')">确认提交 ✓</button></div>` : ''}
+      <div class="q-explain" id="${qid}-exp"></div>`;
+    list.appendChild(div);
+  }
+  studyShown = end;
+  const pct = (end/all.length*100).toFixed(0);
+  document.getElementById('study-progress').textContent = `已加载 ${end} / ${all.length} 题`;
+  document.getElementById('study-progress-bar').style.width = pct + '%';
+  if(end >= all.length){
+    document.getElementById('study-end-tip').style.display='block';
+  }
+}
+
+function toggleStudy(qid, oi, isMulti){
+  const opt = document.getElementById(`${qid}-opt-${oi}`);
+  if(opt.classList.contains('correct') || opt.classList.contains('wrong')) return; // 已判分不可再选
+  if(isMulti){
+    // 多选：切换选中，显示"确认提交"
+    opt.classList.toggle('selected');
+    const btnWrap = document.getElementById(`${qid}-btn`);
+    if(btnWrap) btnWrap.style.display = 'block';
+  } else {
+    // 单选/判断：选完立即判分
+    const q = QUESTIONS.find(x=>'study-q-'+x.id===qid);
+    if(!q) return;
+    const letterMap = ['A','B','C','D'];
+    const userAns = [letterMap[oi]];
+    revealAnswer(qid, q, userAns);
+  }
+}
+
+function checkMulti(btn, qid){
+  const q = QUESTIONS.find(x=>'study-q-'+x.id===qid);
+  if(!q) return;
+  const letterMap = ['A','B','C','D'];
+  const userAns = [];
+  q.options.forEach((_,oi)=>{
+    if(document.getElementById(`${qid}-opt-${oi}`).classList.contains('selected')){
+      userAns.push(letterMap[oi]);
+    }
+  });
+  if(userAns.length===0) return;
+  revealAnswer(qid, q, userAns);
+  btn.parentElement.style.display='none';
+}
+
+function revealAnswer(qid, q, userAns){
+  const letterMap = ['A','B','C','D'];
+  const isCorrect = userAns.length>0 && userAns.every(a=>q.answer.includes(a)) && q.answer.every(a=>userAns.includes(a));
+  q.options.forEach((_,oi)=>{
+    const opt = document.getElementById(`${qid}-opt-${oi}`);
+    opt.classList.remove('selected');
+    const letter = letterMap[oi];
+    if(q.answer.includes(letter)) opt.classList.add('correct');
+    else if(userAns.includes(letter)) opt.classList.add('wrong');
+  });
+  const exp = document.getElementById(`${qid}-exp`);
+  exp.innerHTML = `<div class="ans">${isCorrect?'✅ 回答正确':'❌ 正确答案：'+q.answer.join('、')}</div>
+    <div class="basis">📜 依据：${q.basis}</div><div class="exp">💡 ${q.explain}</div>`;
+  exp.classList.add('show');
+}
+
+
+// ====== 模拟考试 ======
+function shuffle(arr){
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function startExam(){
+  const count = parseInt(document.getElementById('exam-count').value);
+  const time = parseInt(document.getElementById('exam-time').value);
+  // 按比例抽题：单选40%，多选30%，判断30%
+  const singles = shuffle(QUESTIONS.filter(q=>q.type==='single')).slice(0, Math.round(count*0.4));
+  const multis = shuffle(QUESTIONS.filter(q=>q.type==='multiple')).slice(0, Math.round(count*0.3));
+  const judges = shuffle(QUESTIONS.filter(q=>q.type==='judge')).slice(0, count-singles.length-multis.length);
+  examQuestions = shuffle([...singles, ...multis, ...judges]);
+  examAnswers = {};
+  examTimeLeft = time * 60;
+
+  // 渲染
+  const typeMap = {single:'单选', multiple:'多选', judge:'判断'};
+  const letterMap = ['A','B','C','D'];
+  const list = document.getElementById('exam-list');
+  list.innerHTML = '';
+  examQuestions.forEach((q, idx)=>{
+    let optionsHtml = '';
+    q.options.forEach((opt, oi)=>{
+      optionsHtml += `<div class="q-option" onclick="selectExam(${idx}, ${oi}, ${q.type==='multiple'})" id="exam-opt-${idx}-${oi}">
+        <span class="opt-label">${letterMap[oi]}.</span><span>${opt}</span></div>`;
+    });
+    const div = document.createElement('div');
+    div.className = 'q-card';
+    div.innerHTML = `
+      <div class="q-meta">
+        <div><span class="q-tag ${q.module.slice(0,2)}">${q.module}</span>
+        <span class="q-type">${typeMap[q.type]}</span></div>
+        <span class="q-num">第 ${idx+1} / ${examQuestions.length} 题</span>
+      </div>
+      <div class="q-text">${q.question}</div>
+      <div class="q-options">${optionsHtml}</div>
+      <div class="q-explain" id="exam-exp-${idx}"></div>`;
+    list.appendChild(div);
+  });
+
+  document.getElementById('exam-info').textContent = `共 ${examQuestions.length} 题`;
+  updateExamProgress();
+  // 计时
+  if(examTimerInterval) clearInterval(examTimerInterval);
+  examTimerInterval = setInterval(tickTimer, 1000);
+  goPage('exam');
+}
+
+function selectExam(idx, oi, isMulti){
+  const letterMap = ['A','B','C','D'];
+  const letter = letterMap[oi];
+  const opt = document.getElementById(`exam-opt-${idx}-${oi}`);
+  if(isMulti){
+    opt.classList.toggle('selected');
+    if(!examAnswers[idx]) examAnswers[idx]=[];
+    if(examAnswers[idx].includes(letter)){
+      examAnswers[idx] = examAnswers[idx].filter(a=>a!==letter);
+    } else {
+      examAnswers[idx].push(letter);
+    }
+  } else {
+    // 单选/判断：清除同题其他选中
+    examQuestions[idx].options.forEach((_,i)=>{
+      document.getElementById(`exam-opt-${idx}-${i}`).classList.remove('selected');
+    });
+    opt.classList.add('selected');
+    examAnswers[idx] = [letter];
+  }
+  updateExamProgress();
+}
+
+function updateExamProgress(){
+  const answered = Object.keys(examAnswers).filter(k=>{
+    const v=examAnswers[k]; return Array.isArray(v)?v.length>0:false;
+  }).length;
+  const pct = (answered/examQuestions.length*100).toFixed(0);
+  document.getElementById('exam-progress-bar').style.width = pct+'%';
+  document.getElementById('exam-info').textContent = `已答 ${answered} / ${examQuestions.length} 题`;
+}
+
+function tickTimer(){
+  examTimeLeft--;
+  if(examTimeLeft<=0){
+    clearInterval(examTimerInterval);
+    alert('⏰ 考试时间到，自动交卷！');
+    submitExam();
+    return;
+  }
+  const m = Math.floor(examTimeLeft/60);
+  const s = examTimeLeft%60;
+  document.getElementById('exam-timer').textContent = `⏱ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  if(examTimeLeft<60) document.getElementById('exam-timer').style.color='var(--tag-rule-fg)';
+  if(examTimeLeft<30) document.getElementById('exam-timer').style.color='var(--brand)';
+}
+
+function submitExam(){
+  if(examTimerInterval) clearInterval(examTimerInterval);
+  const letterMap = ['A','B','C','D'];
+  let correct=0, wrong=0, unanswered=0;
+  let wrongList = [];
+
+  examQuestions.forEach((q, idx)=>{
+    const userAns = examAnswers[idx]||[];
+    const expDiv = document.getElementById(`exam-exp-${idx}`);
+    if(userAns.length===0){ unanswered++; }
+    // 判分
+    const isCorrect = userAns.length>0 && userAns.every(a=>q.answer.includes(a)) && q.answer.every(a=>userAns.includes(a));
+    // 显示颜色
+    q.options.forEach((_,oi)=>{
+      const opt = document.getElementById(`exam-opt-${idx}-${oi}`);
+      opt.classList.remove('selected');
+      opt.classList.add('disabled');
+      const letter = letterMap[oi];
+      if(q.answer.includes(letter)) opt.classList.add('correct');
+      else if(userAns.includes(letter)) opt.classList.add('wrong');
+    });
+    if(isCorrect){ correct++; }
+    else { wrong++; wrongList.push(q); }
+    // 显示解析
+    expDiv.innerHTML = `<div class="ans">${isCorrect?'✅ 回答正确':'❌ 正确答案：'+q.answer.join('、')}</div>
+      <div class="basis">📜 ${q.basis}</div><div class="exp">💡 ${q.explain}</div>`;
+    expDiv.classList.add('show');
+  });
+
+  const total = examQuestions.length;
+  const score = Math.round(correct/total*100);
+  const passScore = 60;
+
+  const resultHtml = `
+    <div class="exam-result">
+      <div class="score ${score>=passScore?'pass':'fail'}">${score}分</div>
+      <div class="detail">总分100分 · 合格线60分 · ${score>=passScore?'🎉 恭喜通过！':'❌ 未通过，继续加油！'}</div>
+      <div class="detail">✅ 答对 ${correct} 题　❌ 答错 ${wrong} 题　⬜ 未答 ${unanswered} 题　共 ${total} 题</div>
+      <div style="margin-top:16px">
+        <button class="btn btn-primary" onclick="goPage('exam-result');document.getElementById('exam-list').scrollIntoView()">查看错题解析</button>
+      </div>
+    </div>`;
+  document.getElementById('result-content').innerHTML = resultHtml;
+
+  // 把答题页变成结果页的一部分
+  document.getElementById('page-exam').querySelector('.bottom-nav').style.display='none';
+  // 在答题列表前插入结果
+  const list = document.getElementById('exam-list');
+  const resultNode = document.createElement('div');
+  resultNode.innerHTML = resultHtml;
+  list.insertBefore(resultNode, list.firstChild);
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
