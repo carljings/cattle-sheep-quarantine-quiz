@@ -24,7 +24,7 @@ quiz-site/
 ├── index.html              # 主应用（首页/学习模式/模拟考试/考试指南）
 ├── docs.html               # 学习资料页（PDF下载/视频课程/知识解析）
 ├── data/
-│   ├── questions.js        # 题库数据（600题，JSON格式）
+│   ├── questions.js        # 题库数据（700题，JSON格式）
 │   └── questions.json      # 题库JSON原始文件
 └── docs/                   # 官方法规PDF（服务器端）
     ├── animal-epidemic-prevention-law.pdf
